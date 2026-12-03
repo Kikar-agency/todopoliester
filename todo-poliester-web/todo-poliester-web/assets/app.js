@@ -11,8 +11,8 @@ const WA_TXT = '351 627 1738';
 const waLink = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
 const CATS = [
-  { id: 'exterior', nombre: 'Exterior y pileta', corto: 'Exterior', img: 'patio', lead: 'Colchonetas, almohadones y puffs con telas que aguantan sol y agua.', temporada: 'verano' },
-  { id: 'interior', nombre: 'Living y dormitorio', corto: 'Interior', img: 'living', lead: 'Futones, kit de diván y sillones hechos a la medida de tu espacio.', temporada: 'invierno' },
+  { id: 'exterior', nombre: 'Exterior y pileta', corto: 'Exterior', img: 'ext-jardin', lead: 'Colchonetas, almohadones y puffs con telas que aguantan sol y agua.', temporada: 'verano' },
+  { id: 'interior', nombre: 'Living y dormitorio', corto: 'Interior', img: 'divan', lead: 'Futones, kit de diván y sillones hechos a la medida de tu espacio.', temporada: 'invierno' },
   { id: 'tapiceria', nombre: 'Almohadones y tapicería', corto: 'Tapicería', img: 'capitone', lead: 'La base de nuestro taller: almohadones a medida para sillones, sillas y bancos.', temporada: 'todo' },
   { id: 'cortineria', nombre: 'Cortinería', corto: 'Cortinas', img: null, lead: 'Cortinas a medida para casas, oficinas y comercios.', temporada: 'invierno' },
   { id: 'cerramientos', nombre: 'Toldos y cerramientos', corto: 'Cerramientos', img: 'cerramiento', lead: 'Toldos, cerramientos de lona y cristal, carpas y coberturas.', temporada: 'verano' },
@@ -20,41 +20,41 @@ const CATS = [
 ];
 
 const PRODS = [
-  { id: 'colchoneta-reposera', cat: 'exterior', nombre: 'Colchonetas para reposera', imgs: ['reposeras', 'patio', 'colchoneta-gris'], dest: true,
+  { id: 'colchoneta-reposera', cat: 'exterior', nombre: 'Colchonetas para reposera', imgs: ['reposera-pila', 'reposera-stack', 'reposeras'], dest: true,
     desc: 'Colchonetas de una pieza o articuladas para reposeras de madera, hierro o aluminio. Las hacemos a la medida exacta de tu reposera, con tela de exterior y goma espuma que no se deforma con el uso.',
     medidas: ['Largo total', 'Ancho', 'Espesor (lo común es 5 a 8 cm)', 'Si es articulada: largo del respaldo'],
     telas: ['lona', 'exterior', 'panama'], rellenos: ['D20', 'D24', 'D28'], forma: 'rect' },
-  { id: 'camastro', cat: 'exterior', nombre: 'Colchonetas para camastros y sillones de exterior', imgs: ['sillones-ext', 'camastros'], dest: true,
+  { id: 'camastro', cat: 'exterior', nombre: 'Colchonetas para camastros y sillones de exterior', imgs: ['ext-jardin', 'ext-juego', 'ext-mesa', 'sillones-ext'], dest: true,
     desc: 'Asientos y respaldos para juegos de jardín, camastros circulares y sillones de galería. Reponemos los almohadones de tu juego aunque no tengas el modelo original.',
     medidas: ['Ancho y profundidad del asiento', 'Alto del respaldo', 'Espesor', 'Si es redondo: diámetro'],
     telas: ['lona', 'exterior'], rellenos: ['D24', 'D28', 'Vellón'], forma: 'rect' },
-  { id: 'almohadon-jardin', cat: 'exterior', nombre: 'Almohadones de reposición para juegos de jardín', imgs: ['jardin2'],
+  { id: 'almohadon-jardin', cat: 'exterior', nombre: 'Almohadones de reposición para juegos de jardín', imgs: ['sillon-hierro', 'sillon-hierro2', 'jardin2'],
     desc: 'Almohadones para muebles de diseño y juegos de exterior. Copiamos la medida y la forma del almohadón original y lo hacemos en la tela que elijas.',
     medidas: ['Medidas del almohadón original', 'Foto del mueble'], telas: ['lona', 'exterior', 'panama'], rellenos: ['Vellón', 'D24'], forma: 'rect' },
-  { id: 'puff', cat: 'exterior', nombre: 'Puffs y almohadones de piso', imgs: ['puff'],
+  { id: 'puff', cat: 'exterior', nombre: 'Puffs y almohadones de piso', imgs: ['puff', 'puff-pera'],
     desc: 'Puffs tipo pera, cilindros y almohadones de piso para galerías, quinchos y cuartos de chicos.',
     medidas: ['Forma (pera, cilindro, cuadrado)', 'Medida aproximada'], telas: ['lona', 'tusor'], rellenos: ['Telgopor', 'Vellón'], forma: 'rect' },
-  { id: 'futon', cat: 'interior', nombre: 'Colchones de futón', imgs: ['futon', 'futon-ia', 'futon-mostaza'], dest: true,
+  { id: 'futon', cat: 'interior', nombre: 'Colchones de futón', imgs: ['futon', 'futon2', 'futon-gris'], dest: true,
     desc: 'Colchones de futón de 1, 1½ y 2 plazas con capitoné, para usar como sillón y como cama. También hacemos la funda sola para renovar el que ya tenés.',
     medidas: ['Plazas: 1 (190 × 80), 1½ (190 × 100) o 2 (190 × 140)', 'Espesor (lo común es 15 cm)'], telas: ['chenille', 'panama', 'tusor'], rellenos: ['D24', 'D28', 'Guata'], forma: 'rect' },
-  { id: 'kit-divan', cat: 'interior', nombre: 'Kit de diván', imgs: ['divan', 'divan-rojo'], dest: true,
+  { id: 'kit-divan', cat: 'interior', nombre: 'Kit de diván', imgs: ['divan', 'divan2', 'divan3'], dest: true,
     desc: 'Juego de colchón, respaldos y cilindros para convertir una cama en diván. Lo armamos a la medida de tu cama, en la tela y el color que quieras.',
     medidas: ['Largo y ancho de la cama', 'Cantidad de respaldos', 'Espesor del colchón'], telas: ['chenille', 'panama', 'tusor'], rellenos: ['D24', 'Vellón'], forma: 'rect' },
-  { id: 'sillon', cat: 'interior', nombre: 'Sillones y retapizados', imgs: ['living'],
+  { id: 'sillon', cat: 'interior', nombre: 'Sillones y retapizados', imgs: ['sillon-rojo', 'sillones-grises'],
     desc: 'Almohadones de asiento y respaldo para sillones de madera, y retapizado de los que ya tenés. Te asesoramos en la tela según el uso.',
     medidas: ['Medida de cada asiento y respaldo', 'Foto del sillón'], telas: ['chenille', 'panama', 'lino'], rellenos: ['D24', 'Vellón'], forma: 'rect' },
   { id: 'cama-mascota', cat: 'interior', nombre: 'Colchonetas redondas y camas para mascotas', imgs: ['redonda'],
     desc: 'Colchonetas redondas y camas para perros y gatos, con funda que se saca para lavar.',
     medidas: ['Diámetro o largo × ancho', 'Espesor'], telas: ['lona', 'tusor'], rellenos: ['D20', 'Vellón'], forma: 'redondo' },
-  { id: 'almohadon-sillon', cat: 'tapiceria', nombre: 'Almohadones para sillón', imgs: ['capitone', 'living'], dest: true,
+  { id: 'almohadon-sillon', cat: 'tapiceria', nombre: 'Almohadones para sillón', imgs: ['capitone', 'banco-gris', 'colchon-rojo'], dest: true,
     desc: 'Almohadones de asiento y respaldo, lisos o con capitoné, para cualquier sillón. Es lo que más hacemos: medida exacta, tela a elección y relleno según el uso.',
     medidas: ['Ancho', 'Profundidad', 'Espesor (10 a 12 cm para asientos)'], telas: ['chenille', 'panama', 'tusor', 'lona'], rellenos: ['Vellón', 'D20', 'D24', 'Solo funda'], forma: 'rect' },
-  { id: 'almohadon-silla', cat: 'tapiceria', nombre: 'Almohadones para sillas y bancos', imgs: ['estampados'],
+  { id: 'almohadon-silla', cat: 'tapiceria', nombre: 'Almohadones para sillas y bancos', imgs: ['silla-roja', 'sillas-comedor', 'sillas-local', 'respaldo'], dest: true,
     desc: 'Almohadones finos con tiras para atar, para sillas de comedor, banquetas y bancos de cocina.',
     medidas: ['Ancho', 'Profundidad', 'Espesor (lo común es 4 a 5 cm)', 'Si llevan tiras'], telas: ['tusor', 'panama', 'lona'], rellenos: ['D20', 'Vellón'], forma: 'rect' },
   { id: 'almohadon-redondo', cat: 'tapiceria', nombre: 'Almohadones redondos', imgs: ['redonda'],
     desc: 'Almohadones redondos para sillas, banquetas y sillones de mimbre.', medidas: ['Diámetro', 'Espesor'], telas: ['tusor', 'panama', 'lona'], rellenos: ['Vellón', 'D20'], forma: 'redondo' },
-  { id: 'colchoneta-gimnasio', cat: 'tapiceria', nombre: 'Colchonetas para gimnasio', imgs: ['gimnasio'],
+  { id: 'colchoneta-gimnasio', cat: 'tapiceria', nombre: 'Colchonetas para gimnasio', imgs: ['gimnasio', 'gimnasio2'],
     desc: 'Colchonetas plegables y de una pieza para gimnasios, escuelas y consultorios, con cuerina lavable.', medidas: ['Largo', 'Ancho', 'Espesor', 'Cantidad'], telas: ['cuerina', 'lona'], rellenos: ['D24', 'D28'], forma: 'rect' },
   { id: 'cortinas', cat: 'cortineria', nombre: 'Cortinas a medida', imgs: [],
     desc: 'Cortinas para ventanas y puertas de casas, oficinas y comercios. Te ayudamos a elegir la tela según la luz que necesites.', medidas: ['Ancho de la ventana', 'Alto', 'Tipo de barral o riel'], telas: ['lino', 'tusor', 'blackout'], rellenos: [], forma: 'cortina' },
@@ -65,9 +65,40 @@ const PRODS = [
   { id: 'carpas', cat: 'cerramientos', nombre: 'Carpas y coberturas', imgs: ['carpa-evento', 'carpa', 'estructura'],
     desc: 'Carpas para eventos, coberturas para obras y lonas industriales. Trabajamos con empresas e instituciones.', medidas: ['Superficie a cubrir', 'Uso', 'Fecha estimada'], telas: ['lona'], rellenos: [], forma: 'otro' },
   { id: 'media-sombra', cat: 'insumos', nombre: 'Media sombra', imgs: [], desc: 'Media sombra por metro o confeccionada con ojales y refuerzos, para cocheras, viveros y patios.', medidas: ['Metros o medida terminada', 'Porcentaje de sombra'], telas: [], rellenos: [], forma: 'otro' },
-  { id: 'goma-espuma', cat: 'insumos', nombre: 'Goma espuma', imgs: ['colchoneta-gris'], desc: 'Planchas de goma espuma en distintas densidades y cortes a medida.', medidas: ['Densidad', 'Medida de la plancha o del corte'], telas: [], rellenos: ['D20', 'D24', 'D28'], forma: 'rect' },
+  { id: 'goma-espuma', cat: 'insumos', nombre: 'Goma espuma', imgs: ['local2', 'local'], desc: 'Planchas de goma espuma en distintas densidades y cortes a medida.', medidas: ['Densidad', 'Medida de la plancha o del corte'], telas: [], rellenos: ['D20', 'D24', 'D28'], forma: 'rect' },
   { id: 'guata-vellon', cat: 'insumos', nombre: 'Guata, vellón y telgopor', imgs: ['telas'], desc: 'Guata por metro, vellón siliconado por kilo y telgopor en perlas para puffs.', medidas: ['Producto', 'Cantidad'], telas: [], rellenos: [], forma: 'otro' },
 ];
+
+/* Telas de la vista previa en la guía de medidas.
+   Hoy usan texturas de ejemplo teñidas con cada color. Cuando el local pase fotos reales,
+   se agrega el nombre del archivo como tercer valor del color (ej. ['Azul marino', '#2D4463', 'lona-azul'])
+   y esa foto se usa tal cual, desde assets/telas/. */
+const TELAS_G = [
+  { id: 'lona', n: 'Lona náutica', uso: 'Exterior', tex: 'lona', colores: [['Crudo', '#E9E6DD'], ['Azul marino', '#2D4463'], ['Bordó', '#8E3B33'], ['Verde inglés', '#3E5C49']] },
+  { id: 'cuerina', n: 'Cuerina', uso: 'Interior y exterior', tex: 'cuerina', colores: [['Negro', '#2A2A2A'], ['Rojo', '#9A2E2E'], ['Gris', '#6B6E70'], ['Verde agua', '#2E6F64']] },
+  { id: 'tusor', n: 'Tusor', uso: 'Interior', tex: 'tusor', colores: [['Crudo', '#E6DCC8'], ['Gris', '#9A9C98'], ['Azul', '#3A5378'], ['Terracota', '#A85F40']] },
+  { id: 'panama', n: 'Panamá', uso: 'Interior', tex: 'panama', colores: [['Natural', '#D9CDB4'], ['Arena', '#C2AE8A'], ['Salvia', '#9DB8A6'], ['Grafito', '#4C4F52']] },
+  { id: 'chenille', n: 'Chenille', uso: 'Interior', tex: 'chenille', colores: [['Beige', '#CDB99C'], ['Verde inglés', '#355A48'], ['Mostaza', '#B0863A'], ['Topo', '#7D7268']] },
+];
+const TEX_CACHE = {};
+function texURL(tela, ci, done) {
+  const [, hex, foto] = tela.colores[ci];
+  if (foto) return done(`assets/telas/${foto}.jpg`);
+  const key = tela.tex + hex;
+  if (TEX_CACHE[key]) return done(TEX_CACHE[key]);
+  const im = new Image();
+  im.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d'); x.fillStyle = hex; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = 'multiply'; x.drawImage(im, 0, 0);
+      TEX_CACHE[key] = c.toDataURL('image/jpeg', .9); done(TEX_CACHE[key]);
+    } catch (e) { TEX_CACHE[key] = null; done(null); }
+  };
+  im.onerror = () => done(null);
+  im.src = `assets/telas/${tela.tex}.jpg`;
+}
+const swatchStyle = (tela, ci) => { const [, hex, foto] = tela.colores[ci]; return foto ? `background:url(assets/telas/${foto}.jpg) center/cover` : `background:${hex} url(assets/telas/${tela.tex}.jpg) center/180px;background-blend-mode:multiply`; };
 
 const TELAS = {
   lona: { n: 'Lona náutica', t: 'ext', c: ['#E9E6DD', '#2D4463', '#8E3B33', '#3E5C49'] },
@@ -82,12 +113,13 @@ const TELAS = {
 };
 
 const TRABAJOS = [
-  { img: 'living', cat: 'interior', t: 'Sillón con almohadones a medida' }, { img: 'reposeras', cat: 'exterior', t: 'Colchonetas para reposeras' },
-  { img: 'futon', cat: 'interior', t: 'Futón de 2 plazas con banqueta' }, { img: 'cerramiento', cat: 'cerramientos', t: 'Cerramiento de lona y cristal' },
-  { img: 'capitone', cat: 'tapiceria', t: 'Almohadones con capitoné' }, { img: 'sillones-ext', cat: 'exterior', t: 'Juego de galería' },
-  { img: 'carpa-evento', cat: 'cerramientos', t: 'Carpa para evento' }, { img: 'divan', cat: 'interior', t: 'Kit de diván' },
-  { img: 'gimnasio', cat: 'tapiceria', t: 'Colchonetas de gimnasio' }, { img: 'estampados', cat: 'tapiceria', t: 'Almohadones estampados' },
-  { img: 'camastros', cat: 'exterior', t: 'Camastros circulares' }, { img: 'redonda', cat: 'interior', t: 'Colchoneta redonda' },
+  { img: 'ext-jardin', cat: 'exterior', t: 'Almohadones para juego de galería' }, { img: 'divan', cat: 'interior', t: 'Kit de diván con respaldos y cilindros' },
+  { img: 'futon', cat: 'interior', t: 'Futón con banqueta' }, { img: 'capitone', cat: 'tapiceria', t: 'Almohadones con capitoné' },
+  { img: 'silla-roja', cat: 'tapiceria', t: 'Asiento y respaldo para silla' }, { img: 'sillon-hierro', cat: 'exterior', t: 'Almohadón para sillón de hierro' },
+  { img: 'ext-juego', cat: 'exterior', t: 'Juego de exterior completo' }, { img: 'futon-gris', cat: 'interior', t: 'Futón gris con capitoné' },
+  { img: 'gimnasio', cat: 'tapiceria', t: 'Colchonetas plegables de gimnasio' }, { img: 'sillon-rojo', cat: 'interior', t: 'Sillones retapizados' },
+  { img: 'sillas-comedor', cat: 'tapiceria', t: 'Almohadones para sillas de comedor' }, { img: 'puff', cat: 'interior', t: 'Puff pera y cama a medida' },
+  { img: 'reposera-pila', cat: 'exterior', t: 'Colchonetas para reposeras' }, { img: 'cerramiento', cat: 'cerramientos', t: 'Cerramiento de lona y cristal' },
 ];
 
 /* ---------- utilidades ---------- */
@@ -137,8 +169,8 @@ V.inicio = () => {
     <div class="h3-in">
       <div class="h3-tag mono">${ver ? 'Temporada de verano · patio y pileta' : 'Temporada de invierno · living y dormitorio'}</div>
       <h1 class="h3-title"><span>Hecho</span><span class="it">a medida</span><span>en Córdoba</span></h1>
-      <figure class="h3-a">${foto(ver ? 'patio' : 'living', '')}<figcaption class="mono">${ver ? '190 × 60 × 8 cm' : '200 × 90 × 12 cm'}</figcaption></figure>
-      <figure class="h3-b">${foto(ver ? 'capitone' : 'futon', '')}<figcaption class="mono">${ver ? '60 × 60 × 12 cm' : '190 × 140 × 15 cm'}</figcaption></figure>
+      <figure class="h3-a">${foto(ver ? 'ext-jardin' : 'divan', '')}<figcaption class="mono">${ver ? 'Juego de galería' : 'Kit de diván'}</figcaption></figure>
+      <figure class="h3-b">${foto(ver ? 'capitone' : 'futon', '')}<figcaption class="mono">${ver ? 'Almohadones capitoné' : 'Futón 2 plazas'}</figcaption></figure>
       <figure class="h3-c">${foto('telas', '')}</figure>
       <p class="h3-lead">Almohadones, colchonetas, futones, cortinas, toldos y cerramientos. Elegís la tela, nos pasás la medida y lo cosemos en nuestro taller.</p>
       <div class="h3-acts"><a class="btn pri" href="#a-medida">Pedí tu presupuesto</a><a class="btn sec" href="#productos">Ver productos</a></div>
@@ -160,13 +192,13 @@ V.inicio = () => {
   </div></section>
 
   <section class="story"><div class="w story-in">
-    <div class="story-vis"><div class="story-frame">${foto('patio', 'Colchonetas con medidas')}
+    <div class="story-vis"><div class="story-frame">${foto('futon', 'Futón con medidas')}
       <svg viewBox="0 0 400 400" preserveAspectRatio="none" class="dims-svg" aria-hidden="true">
         <g class="dl d1"><line x1="40" y1="352" x2="360" y2="352"/><line x1="40" y1="342" x2="40" y2="362"/><line x1="360" y1="342" x2="360" y2="362"/></g>
         <g class="dl d2"><line x1="372" y1="40" x2="372" y2="340"/><line x1="362" y1="40" x2="382" y2="40"/><line x1="362" y1="340" x2="382" y2="340"/></g>
         <g class="dl d3"><line x1="22" y1="140" x2="22" y2="200"/><line x1="14" y1="140" x2="30" y2="140"/><line x1="14" y1="200" x2="30" y2="200"/></g>
       </svg>
-      <span class="dlab mono l1">190 cm</span><span class="dlab mono l2">60 cm</span><span class="dlab mono l3">8 cm</span>
+      <span class="dlab mono l1">140 cm</span><span class="dlab mono l2">190 cm</span><span class="dlab mono l3">15 cm</span>
       <div class="story-swatch" id="story-swatch"><i style="--c:#CDB99C"></i><i style="--c:#355A48"></i><i style="--c:#B0863A"></i></div>
       <div class="story-ok mono" id="story-ok">Presupuesto enviado ✓</div>
     </div></div>
@@ -214,7 +246,7 @@ V.inicio = () => {
 function fanHTML(tipo) {
   const ts = Object.entries(TELAS).filter(([, t]) => t.t === tipo);
   const n = ts.length;
-  return ts.map(([k, t], i) => { const r = (i - (n - 1) / 2) * 7; return `<div class="fcard" style="--r:${r}deg;--i:${i}"><div class="fsw">${t.c.map((c) => `<i style="--c:${c}"></i>`).join('')}</div><b>${t.n}</b><span class="mono">${t.c.length} ${t.c.length === 1 ? 'color' : 'colores'} · ${t.t === 'ext' ? 'exterior' : 'interior'}</span></div>`; }).join('');
+  return ts.map(([k, t], i) => { const r = (i - (n - 1) / 2) * 7; return `<div class="fcard" style="--r:${r}deg;--i:${i}"><div class="fsw">${t.c.map((c) => `<i style="--c:${c}${['lona', 'cuerina', 'tusor', 'panama', 'chenille'].includes(k) ? `;background-image:url(assets/telas/${k}.jpg);background-size:160px;background-blend-mode:multiply` : ''}"></i>`).join('')}</div><b>${t.n}</b><span class="mono">${t.c.length} ${t.c.length === 1 ? 'color' : 'colores'} · ${t.t === 'ext' ? 'exterior' : 'interior'}</span></div>`; }).join('');
 }
 
 function homeFx() {
@@ -292,8 +324,11 @@ V.medida = () => `
       <div class="formas">${[['rect', 'Almohadón o colchoneta'], ['redondo', 'Almohadón redondo'], ['futon', 'Futón'], ['cortina', 'Cortina'], ['otro', 'Toldo, lona u otro']].map(([k, t], i) => `<button class="forma ${i === 0 ? 'on' : ''}" data-forma="${k}">${t}</button>`).join('')}</div>
       <div class="g-step"><span>2</span><b>Medidas en centímetros</b></div>
       <div class="dims" id="dims"></div>
-      <div class="g-step"><span>3</span><b>Uso y tela</b></div>
+      <div class="g-step"><span>3</span><b>Tela y color</b></div>
       <div class="formas"><button class="forma on" data-uso="Exterior">Exterior</button><button class="forma" data-uso="Interior">Interior</button><button class="forma" data-uso="No sé, quiero asesoramiento">No sé</button></div>
+      <div class="gtelas" id="gtelas"></div>
+      <div class="gcolores" id="gcolores"></div>
+      <p class="gtel-nota">Telas de ejemplo. El color real se confirma con la muestra en el local.</p>
       <div class="g-step"><span>4</span><b>Tus datos</b></div>
       <div class="dims"><label>Cantidad<input id="g-cant" type="number" min="1" value="2"></label><label>Nombre<input id="g-nom" placeholder="Tu nombre"></label><label class="full">Localidad<input id="g-loc" placeholder="Ej.: Villa Allende"></label><label class="full">Comentarios<textarea id="g-com" rows="2" placeholder="Color, foto, uso..."></textarea></label></div>
     </div>
@@ -324,7 +359,7 @@ V.empresas = () => `
 V.nosotros = () => `
   ${pageHead('Nosotros', 'Veinte años cortando y cosiendo a medida', null, [[null, 'Nosotros']])}
   <section class="s tight"><div class="w split">
-    <div class="split-img">${foto('taller', 'Taller de Todo Poliéster')}</div>
+    <div class="split-img">${foto('local', 'Local de Todo Poliéster')}</div>
     <div><p class="big">Empezamos en el rubro hace 20 años y el 1 de diciembre cumplimos 10 como empresa. Cada pieza se corta y se cose en nuestro taller, y la atendemos en nuestros locales de Córdoba y Villa Allende.</p>
       <div class="tl"><div><b>Hace 20 años</b><span>Empezamos en el rubro de la confección textil.</span></div><div><b>1 de diciembre de 2016</b><span>Nace Todo Poliéster como empresa.</span></div><div><b>Hoy</b><span>Dos locales, taller propio y envíos a todo el país.</span></div></div></div>
   </div></section>
@@ -333,8 +368,8 @@ V.nosotros = () => `
 V.contacto = () => `
   ${pageHead('Contacto', 'Vení a ver las telas', 'Atendemos en los dos locales. Para pedidos y consultas online, escribinos al WhatsApp.', [[null, 'Contacto']])}
   <section class="s tight"><div class="w">
-    <div class="locs">${[['Centro', 'Rivadavia 322, Córdoba', 'Rivadavia+322+C%C3%B3rdoba'], ['Villa Allende', 'Padre Mariani 85, local 4', 'Padre+Mariani+85+Villa+Allende']].map(([n, d, q]) => `<div class="loc"><span class="kicker">Local</span><h3>${n}</h3><p>${d}</p><p>Lunes a viernes de 9 a 18 h · Sábados de 9 a 14 h</p><a class="more" href="https://www.google.com/maps/search/${q}" target="_blank" rel="noopener">Cómo llegar ${flecha}</a></div>`).join('')}
-      <div class="loc dark"><span class="kicker ondark">Ventas online</span><h3>${WA_TXT}</h3><p>Un solo WhatsApp para pedidos de todo el país.</p><a class="btn light" href="${waLink('¡Hola Todo Poliéster! Quiero hacer una consulta.')}" target="_blank" rel="noopener">${icoWA}Escribinos</a></div></div>
+    <div class="locs">${[['Centro', 'Rivadavia 322, B° Centro, Córdoba', 'Rivadavia+322+C%C3%B3rdoba', '351 627 1738', '5493516271738'], ['Villa Allende', 'Padre Mariani 85, Loc. 4, Villa Allende Centro', 'Padre+Mariani+85+Villa+Allende', '351 292 0953', '5493512920953']].map(([n, d, q, t, w]) => `<div class="loc"><span class="kicker">Sucursal</span><h3>${n}</h3><p>${d}</p><p>WhatsApp del local: <a href="https://wa.me/${w}" target="_blank" rel="noopener">${t}</a></p><a class="more" href="https://www.google.com/maps/search/${q}" target="_blank" rel="noopener">Cómo llegar ${flecha}</a></div>`).join('')}
+      <div class="loc dark"><span class="kicker ondark">Ventas online</span><h3>${WA_TXT}</h3><p>WhatsApp comercial para pedidos y presupuestos de todo el país.</p><p>Instagram y Facebook: <a href="https://www.instagram.com/todopoliester" target="_blank" rel="noopener">@todopoliester</a></p><a class="btn light" href="${waLink('¡Hola Todo Poliéster! Quiero hacer una consulta.')}" target="_blank" rel="noopener">${icoWA}Escribinos</a></div></div>
   </div></section>
   <section class="s alt"><div class="w faq-w"><div><div class="eyebrow">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
     <div class="faq">${[['¿Hacen envíos?', 'Sí, enviamos a todo el país. Te cotizamos el envío junto con el pedido.'], ['¿Cómo tomo las medidas?', 'Usá la <a href="#a-medida">guía de medidas</a>. Si tenés dudas, mandanos una foto con la cinta métrica.'], ['¿Qué tela me conviene para exterior?', 'Lona náutica o tela de exterior con protección UV. Repelen el agua y no se decoloran tan rápido.'], ['¿Puedo pedir solo la funda?', 'Sí, si ya tenés el relleno hacemos solo la funda a medida.'], ['¿Trabajan con empresas?', 'Sí, con hoteles, gastronomía, eventos e instituciones. Mirá la sección <a href="#empresas">Empresas</a>.']].map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
@@ -342,11 +377,18 @@ V.contacto = () => `
 V.notfound = () => `${pageHead('Error', 'No encontramos esa página', null, [[null, 'No encontrada']])}<section class="s tight"><div class="w"><a class="btn pri" href="#inicio">Volver al inicio</a></div></section>`;
 
 /* ---------- guía de medidas ---------- */
-const G = { forma: 'rect', uso: 'Exterior', d: { a: 190, b: 60, e: 8 } };
+const G = { forma: 'rect', uso: 'Exterior', d: { a: 190, b: 60, e: 8 }, tela: 0, color: 1, tex: null };
 const GDIMS = { rect: [['a', 'Largo', 190], ['b', 'Ancho', 60], ['e', 'Espesor', 8]], redondo: [['a', 'Diámetro', 40], ['e', 'Espesor', 5]], futon: [['a', 'Largo', 190], ['b', 'Ancho', 140], ['e', 'Espesor', 15]], cortina: [['a', 'Ancho de ventana', 160], ['b', 'Alto', 220]], otro: [['a', 'Ancho', 300], ['b', 'Salida o alto', 250]] };
 const GTIP = { rect: 'Medí de costura a costura el almohadón viejo, o el hueco del mueble donde va. Para asientos, 10 a 12 cm de espesor; para reposeras, 5 a 8 cm.', redondo: 'Medí el diámetro de lado a lado pasando por el centro.', futon: '1 plaza 190 × 80, 1½ plaza 190 × 100, 2 plazas 190 × 140. Lo común es 15 cm de espesor.', cortina: 'Medí el ancho del barral y el alto desde el barral hasta donde querés que llegue.', otro: 'Medidas aproximadas alcanzan. Si podés, mandanos una foto del lugar.' };
 const GNOM = { rect: 'Almohadón o colchoneta', redondo: 'Almohadón redondo', futon: 'Colchón de futón', cortina: 'Cortina', otro: 'Toldo, lona u otro' };
+function gTelas() {
+  $('#gtelas').innerHTML = TELAS_G.map((t, i) => `<button class="gtela ${i === G.tela ? 'on' : ''}" data-gtela="${i}"><i style="${swatchStyle(t, Math.min(G.color, t.colores.length - 1))}"></i><b>${t.n}</b><span>${t.uso}</span></button>`).join('');
+  const t = TELAS_G[G.tela];
+  $('#gcolores').innerHTML = t.colores.map((c, i) => `<button class="gcolor ${i === G.color ? 'on' : ''}" data-gcolor="${i}" aria-label="${c[0]}"><i style="${swatchStyle(t, i)}"></i><span>${c[0]}</span></button>`).join('');
+  texURL(t, G.color, (u) => { G.tex = u; gUpdate(); });
+}
 function gRender() {
+  if ($('#gtelas')) gTelas();
   $('#dims').innerHTML = GDIMS[G.forma].map(([k, l, v]) => `<label>${l}<span class="inp"><input data-g="${k}" type="number" inputmode="numeric" value="${G.d[k] ?? v}"><em>cm</em></span></label>`).join('');
   GDIMS[G.forma].forEach(([k, , v]) => { if (G.d[k] == null) G.d[k] = v; });
   gUpdate();
@@ -355,16 +397,19 @@ function gUpdate() {
   const d = G.d, f = G.forma;
   $('#g-tip').textContent = GTIP[f];
   const L = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+  const T = TELAS_G[G.tela], hex = T.colores[G.color][1];
+  const defs = `<defs><pattern id="ptex" patternUnits="userSpaceOnUse" width="90" height="90">${G.tex ? `<image href="${G.tex}" width="90" height="90" preserveAspectRatio="xMidYMid slice"/>` : `<rect width="90" height="90" fill="${hex}"/>`}</pattern></defs>`;
   let svg = '';
-  if (f === 'redondo') svg = `<ellipse cx="160" cy="80" rx="90" ry="34" class="sh"/><path d="M70 80v22a90 34 0 0 0 180 0V80" class="sd"/>${L(160, 150, 'Ø ' + d.a + ' cm · ' + d.e + ' cm')}`;
-  else if (f === 'cortina') svg = `<line x1="80" y1="30" x2="240" y2="30" class="ln"/><path d="M90 32 q10 60 0 120 h140 q-10 -60 0 -120Z" class="sh"/>${L(160, 22, d.a + ' cm')}${L(270, 95, d.b + ' cm')}`;
-  else if (f === 'otro') svg = `<path d="M60 60 h200 l-30 50 h-140Z" class="sh"/><line x1="60" y1="60" x2="60" y2="150" class="ln"/><line x1="260" y1="60" x2="260" y2="150" class="ln"/>${L(160, 50, d.a + ' cm')}${L(160, 130, 'salida ' + d.b + ' cm')}`;
+  if (f === 'redondo') svg = `<path d="M70 80v22a90 34 0 0 0 180 0V80" class="tx"/><path d="M70 80v22a90 34 0 0 0 180 0V80" class="sh1"/><ellipse cx="160" cy="80" rx="90" ry="34" class="tx"/><ellipse cx="160" cy="80" rx="90" ry="34" class="hl"/><ellipse cx="160" cy="80" rx="90" ry="34" class="ribete"/>${L(160, 150, 'Ø ' + d.a + ' cm · ' + d.e + ' cm')}`;
+  else if (f === 'cortina') svg = `<line x1="80" y1="30" x2="240" y2="30" class="ln"/><path d="M90 32 q10 60 0 120 h140 q-10 -60 0 -120Z" class="tx"/><path d="M90 32 q10 60 0 120 h140 q-10 -60 0 -120Z" class="pl"/>${L(160, 22, d.a + ' cm')}${L(270, 95, d.b + ' cm')}`;
+  else if (f === 'otro') svg = `<path d="M60 60 h200 l-30 50 h-140Z" class="tx"/><path d="M90 110 h140 l-30 50 h-80Z" class="sh1" opacity="0"/><line x1="60" y1="60" x2="60" y2="150" class="ln"/><line x1="260" y1="60" x2="260" y2="150" class="ln"/>${L(160, 50, d.a + ' cm')}${L(160, 130, 'salida ' + d.b + ' cm')}`;
   else { const A = d.a || 1, B = d.b || 1, s = Math.min(200 / A, 70 / B), w = A * s, dp = B * s, h = Math.max(8, Math.min(40, (d.e || 1) * 2)), x = 160 - w / 2 - dp * .3, y = 40;
-    svg = `<path d="M${x} ${y + dp} l${dp * .6} -${dp} h${w} l-${dp * .6} ${dp}Z" class="sh"/><path d="M${x} ${y + dp} h${w} v${h} h-${w}Z" class="sd"/><path d="M${x + w} ${y + dp} l${dp * .6} -${dp} v${h} l-${dp * .6} ${dp}Z" class="sdd"/>${L(x + w / 2, y + dp + h + 18, A + ' cm')}${L(Math.min(300, x + w + dp * .6 + 26), y + dp / 2 + 4, B + ' cm')}${L(Math.max(18, x - 20), y + dp + h / 2 + 4, d.e + ' cm')}`; }
-  $('#g-vis').innerHTML = `<svg viewBox="0 0 320 170" role="img" aria-label="Esquema de medidas">${svg}</svg>`;
+    const top = `M${x} ${y + dp} l${dp * .6} -${dp} h${w} l-${dp * .6} ${dp}Z`, fr = `M${x} ${y + dp} h${w} v${h} h-${w}Z`, sd = `M${x + w} ${y + dp} l${dp * .6} -${dp} v${h} l-${dp * .6} ${dp}Z`;
+    svg = `<path d="${top}" class="tx"/><path d="${top}" class="hl"/><path d="${fr}" class="tx"/><path d="${fr}" class="sh1"/><path d="${sd}" class="tx"/><path d="${sd}" class="sh2"/><path d="${top}" class="ribete"/><path d="M${x} ${y + dp} h${w} l${dp * .6} -${dp}" class="ribete"/>${L(x + w / 2, y + dp + h + 18, A + ' cm')}${L(Math.min(300, x + w + dp * .6 + 26), y + dp / 2 + 4, B + ' cm')}${L(Math.max(18, x - 20), y + dp + h / 2 + 4, d.e + ' cm')}`; }
+  $('#g-vis').innerHTML = `<svg viewBox="0 0 320 170" role="img" aria-label="Vista previa con la tela elegida">${defs}${svg}</svg><span class="g-vis-tag mono">${T.n} · ${T.colores[G.color][0]}</span>`;
   const dims = GDIMS[f].map(([k, l]) => `${l}: ${d[k]} cm`).join(', ');
   const v = (id) => ($('#' + id)?.value || '').trim();
-  const msg = `¡Hola Todo Poliéster! Quiero pedir un presupuesto:\n• ${GNOM[f]}\n• ${dims}\n• Uso: ${G.uso}\n• Cantidad: ${v('g-cant') || 1}${v('g-com') ? '\n• Comentarios: ' + v('g-com') : ''}\nNombre: ${v('g-nom') || '-'} · Localidad: ${v('g-loc') || '-'}`;
+  const msg = `¡Hola Todo Poliéster! Quiero pedir un presupuesto:\n• ${GNOM[f]}\n• ${dims}\n• Uso: ${G.uso}\n• Tela: ${T.n}, color ${T.colores[G.color][0]} (a confirmar con la muestra)\n• Cantidad: ${v('g-cant') || 1}${v('g-com') ? '\n• Comentarios: ' + v('g-com') : ''}\nNombre: ${v('g-nom') || '-'} · Localidad: ${v('g-loc') || '-'}`;
   $('#g-msg').textContent = msg; $('#g-wa').href = waLink(msg);
 }
 
@@ -406,7 +451,7 @@ function startHero() {
 function closeMenus() { $('#mega').hidden = true; $('#btn-prod').setAttribute('aria-expanded', 'false'); $('#drawer').classList.remove('open'); $('#search-res').hidden = true; document.body.classList.remove('lock'); }
 function megaHTML() {
   return `<div class="w mega-in">${ordenCats().map((c) => `<div class="mcol"><a class="mcol-h" href="#cat-${c.id}">${c.nombre}</a>${PRODS.filter((p) => p.cat === c.id).map((p) => `<a href="#p-${p.id}">${p.nombre}</a>`).join('')}</div>`).join('')}
-    <a class="mega-feat" href="#a-medida">${foto('taller', '')}<span><b>Guía de medidas</b>Aprendé a medir y pedí tu presupuesto</span></a></div>`;
+    <a class="mega-feat" href="#a-medida">${foto('telas', '')}<span><b>Guía de medidas</b>Aprendé a medir y pedí tu presupuesto</span></a></div>`;
 }
 function drawerHTML() {
   return `<a href="#inicio">Inicio</a><details><summary>Productos</summary>${ordenCats().map((c) => `<a class="sub" href="#cat-${c.id}">${c.nombre}</a>`).join('')}<a class="sub" href="#productos">Ver todos</a></details><a href="#a-medida">Guía de medidas</a><a href="#trabajos">Trabajos</a><a href="#empresas">Empresas</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
@@ -438,6 +483,8 @@ document.addEventListener('click', (e) => {
   if (b.dataset.lb != null) { const tr = TRABAJOS[+b.dataset.lb]; lbOpen(Math.max(0, lbList.indexOf(tr)) ); if (lbList.indexOf(tr) < 0) { lbList = TRABAJOS; lbOpen(+b.dataset.lb); } }
   if (b.dataset.pimg) { $$('.pthumbs button').forEach((x) => x.classList.toggle('on', x === b)); $('#pmain').innerHTML = foto(b.dataset.pimg); }
   if (b.dataset.forma) { $$('[data-forma]').forEach((x) => x.classList.toggle('on', x === b)); G.forma = b.dataset.forma; G.d = {}; gRender(); }
+  if (b.dataset.gtela != null) { G.tela = +b.dataset.gtela; G.color = Math.min(G.color, TELAS_G[G.tela].colores.length - 1); gTelas(); }
+  if (b.dataset.gcolor != null) { G.color = +b.dataset.gcolor; gTelas(); }
   if (b.dataset.uso) { $$('[data-uso]').forEach((x) => x.classList.toggle('on', x === b)); G.uso = b.dataset.uso; gUpdate(); }
   if (b.id === 'lb-close') lbClose();
   if (b.id === 'lb-prev') { lbI = (lbI - 1 + lbList.length) % lbList.length; lbShow(); }

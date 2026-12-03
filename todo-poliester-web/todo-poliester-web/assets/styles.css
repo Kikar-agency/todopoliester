@@ -564,3 +564,35 @@ h2 em,h1 em{color:var(--acc2)}
 .chead .w{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 .chead .lead{margin-left:auto}
 .chead .crumbs{align-self:flex-end}
+
+/* vista previa con telas (guía de medidas) */
+.gtelas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.gtela{background:var(--paper);border:1px solid var(--line);padding:8px 8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--ink);font-family:var(--f-body)}
+.gtela i{display:block;aspect-ratio:1;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.gtela b{font-family:var(--f-disp);font-weight:400;font-size:19px;line-height:1.1}
+.gtela span{font-size:11.5px;color:var(--mute)}
+.gtela.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.gcolores{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.gcolor{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px var(--f-body);color:var(--mute)}
+.gcolor i{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+.gcolor.on i{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.gcolor.on span{color:var(--ink)}
+.gtel-nota{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+.g-vis{position:relative}
+.g-vis .tx{fill:url(#ptex)}
+.g-vis .hl{fill:#fff;opacity:.08}
+.g-vis .sh1{fill:#000;opacity:.18}
+.g-vis .sh2{fill:#000;opacity:.34}
+.g-vis .pl{fill:#000;opacity:.06}
+.g-vis .ribete{fill:none;stroke:rgba(0,0,0,.28);stroke-width:1.2;stroke-linejoin:round}
+.g-vis-tag{position:absolute;left:10px;top:10px;background:var(--paper);padding:4px 8px;color:var(--ink);font-size:10.5px}
+@media (max-width:620px){.gtelas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* logotipo provisorio (texto) */
+.wm{display:inline-flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--ink)}
+.wm b{font-family:var(--f-disp);font-weight:400;font-size:27px;letter-spacing:-.01em;white-space:nowrap}
+.wm b i{color:var(--acc2)}
+.wm small{font:500 9.5px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+footer .wm{color:var(--dark-ink)}
+footer .wm small{color:var(--dark-ink);opacity:.6}
+.wm small{white-space:nowrap}

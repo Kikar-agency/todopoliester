@@ -42,9 +42,9 @@ npx serve .
 ## Pendiente de contenido
 
 - Logo original en buena calidad (hoy `assets/img/logo.png` es un recorte).
-- Fotos propias de trabajos y de telas (las actuales son de muestra).
+- Fotos de telas (para el muestrario) y de cerramientos, carpas y redondas (siguen las del catálogo viejo).
 - Fotos de cortinas, toldos y media sombra.
-- Listado final de sucursales.
+- Horario por sucursal (hoy hay uno general).
 
 ---
 Web por Kikar Agency.
