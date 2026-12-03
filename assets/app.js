@@ -188,7 +188,7 @@ V.inicio = () => {
 
   <section class="s alt pedidos"><div class="w">
     <div class="right-head"><div><div class="eyebrow">Más pedidos</div><h2>Lo que más nos piden<br><em>${ver ? 'este verano' : 'este invierno'}</em></h2></div><div class="rail-nav"><button class="rbtn" data-rail="-1" aria-label="Anterior">←</button><button class="rbtn" data-rail="1" aria-label="Siguiente">→</button></div></div>
-    <div class="rail stag" id="rail">${dest.map((p, i) => `<a class="scard ${i % 2 ? 'down' : ''}" href="#p-${p.id}"><div class="scard-img">${foto(p.imgs[0], p.nombre)}<span class="cota mono">${medidasDest[p.id] || 'a medida'} cm</span></div><span class="kicker">${cat(p.cat).corto}</span><h3>${p.nombre}</h3></a>`).join('')}</div>
+    <div class="rail stag" id="rail">${dest.map((p, i) => `<a class="scard ${i % 2 ? 'down' : ''}" href="#p-${p.id}"><div class="scard-img">${foto(p.imgs[0], p.nombre)}<span class="cota mono">${medidasDest[p.id] ? medidasDest[p.id] + ' cm' : 'A medida'}</span></div><span class="kicker">${cat(p.cat).corto}</span><h3>${p.nombre}</h3></a>`).join('')}</div>
   </div></section>
 
   <section class="story"><div class="w story-in">
@@ -516,3 +516,27 @@ window.addEventListener('hashchange', route);
 $('#mega').innerHTML = megaHTML();
 $('#drawer-body').innerHTML = drawerHTML();
 route();
+
+/* Carrusel: arrastrar con el mouse y flechas que se apagan en los extremos */
+(() => {
+  let r = null, x0 = 0, s0 = 0, moved = false;
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target.closest('.rail'); if (!t || e.pointerType !== 'mouse') return;
+    r = t; x0 = e.clientX; s0 = t.scrollLeft; moved = false;
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!r) return; const dx = e.clientX - x0;
+    if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); }
+    if (moved) r.scrollLeft = s0 - dx;
+  });
+  document.addEventListener('pointerup', () => { if (r) { r.classList.remove('drag'); r = null; } });
+  document.addEventListener('click', (e) => { if (moved && e.target.closest('.rail')) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  const sync = () => {
+    const rail = document.getElementById('rail'); if (!rail) return;
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    document.querySelectorAll('[data-rail]').forEach((b) => { b.disabled = +b.dataset.rail < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
+  };
+  document.addEventListener('scroll', sync, true);
+  window.addEventListener('hashchange', () => setTimeout(sync, 100));
+  window.addEventListener('load', sync);
+})();
